@@ -1,0 +1,10 @@
+{
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "samples_per_run": 100,
+  "comparison": "Same prior, extra epochs, optimizer, LR, data and conditioning; only InfoNCE weight differs",
+  "interpretation": "Pilot on synthetic toy labels. Does not establish benefit on real polymer physics."
+}

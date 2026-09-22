@@ -1,0 +1,12 @@
+input: data/processed/real/properties.csv
+split_dir: data/processed/real_ood
+property_a: Density
+property_b: Rg
+holdout: high-low
+split_seed: 42
+seeds: [42, 123, 2026]
+num_samples: 100
+label_subset_only: true
+lm_config: configs/real_lm.yaml
+conditional_config: configs/real_conditional.yaml
+output: results/experiments/real_ood

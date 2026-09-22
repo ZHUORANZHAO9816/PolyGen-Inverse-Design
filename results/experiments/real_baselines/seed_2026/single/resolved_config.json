@@ -1,0 +1,27 @@
+{
+  "seed": 2026,
+  "device": "mps",
+  "data": {
+    "train": "results/experiments/real_baselines/paired_data/train.csv",
+    "valid": "results/experiments/real_baselines/paired_data/valid.csv",
+    "test": "results/experiments/real_baselines/paired_data/test.csv"
+  },
+  "pretrained": "results/experiments/real_baselines/seed_2026/lm_best.pt",
+  "adapt_vocabulary": true,
+  "adapt_length": true,
+  "training": {
+    "batch_size": 16,
+    "gradient_accumulation_steps": 4,
+    "epochs": 15,
+    "learning_rate": 0.0001,
+    "condition_dropout": 0.25,
+    "num_workers": 0,
+    "log_every": 20
+  },
+  "output": "results/experiments/real_baselines/seed_2026/single_best.pt",
+  "scaler_output": "results/experiments/real_baselines/seed_2026/single/property_scaler.json",
+  "condition_properties": [
+    "Density"
+  ],
+  "experiment_dir": "results/experiments/real_baselines/seed_2026/single"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 2026,
+  "device": "mps",
+  "data": {
+    "train": "data/processed/real_ood/train.csv",
+    "valid": "data/processed/real_ood/valid.csv",
+    "test": "data/processed/real_ood/test_ood.csv"
+  },
+  "pretrained": "checkpoints/pi1m_best.pt",
+  "adapt_vocabulary": true,
+  "adapt_length": true,
+  "training": {
+    "batch_size": 16,
+    "gradient_accumulation_steps": 4,
+    "epochs": 3,
+    "learning_rate": 0.0001,
+    "num_workers": 0,
+    "log_every": 50
+  },
+  "output": "results/experiments/real_ood/seed_2026/lm_best.pt",
+  "experiment_dir": "results/experiments/real_ood/seed_2026/lm"
+}

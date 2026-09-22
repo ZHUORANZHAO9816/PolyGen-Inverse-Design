@@ -1,0 +1,25 @@
+{
+  "seed": 123,
+  "device": "mps",
+  "data": {
+    "train": "data/processed/ood/train.csv",
+    "valid": "data/processed/ood/valid.csv",
+    "test": "data/processed/ood/test_ood.csv"
+  },
+  "pretrained": "results/experiments/multiview_comparison/OOD/seed_123/graph/alignment/lm_best.pt",
+  "training": {
+    "batch_size": 16,
+    "gradient_accumulation_steps": 4,
+    "epochs": 15,
+    "learning_rate": 0.0001,
+    "condition_dropout": 0.25,
+    "num_workers": 0
+  },
+  "output": "results/experiments/multiview_comparison/OOD/seed_123/graph/conditional_best.pt",
+  "scaler_output": "results/experiments/multiview_comparison/OOD/seed_123/graph/property_scaler.json",
+  "condition_properties": [
+    "Tg",
+    "Density"
+  ],
+  "experiment_dir": "results/experiments/multiview_comparison/OOD/seed_123/graph/conditional"
+}

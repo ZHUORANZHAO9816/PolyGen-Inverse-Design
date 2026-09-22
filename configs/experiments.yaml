@@ -1,0 +1,7 @@
+lm_config: configs/lm_m2.yaml
+conditional_config: configs/conditional_m2.yaml
+oracle_dir: checkpoints/property_predictors
+seeds: [42, 123, 2026]
+num_samples: 100
+output: results/experiments/baselines
+table: results/tables/baseline_comparison.csv

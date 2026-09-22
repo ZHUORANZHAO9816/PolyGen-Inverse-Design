@@ -1,0 +1,28 @@
+{
+  "seed": 123,
+  "device": "mps",
+  "data": {
+    "train": "data/processed/real_ood/train.csv",
+    "valid": "data/processed/real_ood/valid.csv",
+    "test": "data/processed/real_ood/test_ood.csv"
+  },
+  "pretrained": "results/experiments/real_ood/seed_123/lm_best.pt",
+  "adapt_vocabulary": true,
+  "adapt_length": true,
+  "training": {
+    "batch_size": 16,
+    "gradient_accumulation_steps": 4,
+    "epochs": 15,
+    "learning_rate": 0.0001,
+    "condition_dropout": 0.25,
+    "num_workers": 0,
+    "log_every": 20
+  },
+  "output": "results/experiments/real_ood/seed_123/conditional_best.pt",
+  "scaler_output": "results/experiments/real_ood/seed_123/property_scaler.json",
+  "condition_properties": [
+    "Density",
+    "Rg"
+  ],
+  "experiment_dir": "results/experiments/real_ood/seed_123/conditional"
+}

@@ -1,0 +1,18 @@
+{
+  "targets": {
+    "Density": 1.0339275585,
+    "Rg": 12.676796041666668
+  },
+  "pair": [
+    "Density",
+    "Rg"
+  ],
+  "holdout": "high-low",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "OOD_overlap": 0,
+  "limitation": "OOD generated properties are oracle estimates outside its joint train domain."
+}

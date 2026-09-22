@@ -1,0 +1,25 @@
+{
+  "property_a": "Tg",
+  "property_b": "Density",
+  "holdout": "high-low",
+  "boundaries": {
+    "Tg": [
+      100.10828726305608,
+      108.30593032185992
+    ],
+    "Density": [
+      0.9757843005328044,
+      1.0145573937946812
+    ]
+  },
+  "seed": 42,
+  "source": "data/toy/toy_polymers.csv",
+  "source_sha256": "45f702f5cba46f1e61c4f8868fef4efe8f469bb51f27b0b4e91491e0f3826743",
+  "threshold_policy": "Dataset quantiles define the split only; scalers are fit on train only.",
+  "counts": {
+    "train": 616,
+    "valid": 77,
+    "test": 77,
+    "test_ood": 30
+  }
+}

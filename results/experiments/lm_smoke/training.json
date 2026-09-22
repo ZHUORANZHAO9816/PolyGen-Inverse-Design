@@ -1,0 +1,25 @@
+{
+  "initial_loss": 3.9157723499238766,
+  "final_loss": 1.4870312857387924,
+  "initial_valid_loss": 3.888899684161838,
+  "final_valid_loss": 1.4910289047053493,
+  "best_valid_loss": 1.4910289047053493,
+  "device": "mps",
+  "cpu_reason": null,
+  "seed": 42,
+  "parameters": 234336,
+  "max_length": 22,
+  "train_rows": 291,
+  "valid_rows": 76,
+  "train_dropped": {
+    "too_long": 9,
+    "unknown_tokens": 0
+  },
+  "valid_dropped": {
+    "too_long": 4,
+    "unknown_tokens": 0
+  },
+  "elapsed_seconds": 4.868737124983454,
+  "checkpoint": "checkpoints/lm_smoke.pt",
+  "passed": true
+}

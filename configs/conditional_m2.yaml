@@ -1,0 +1,16 @@
+seed: 42
+device: mps
+data:
+  train: data/toy/train.csv
+  valid: data/toy/valid.csv
+  test: data/toy/test.csv
+pretrained: checkpoints/lm_best.pt
+training:
+  batch_size: 16
+  gradient_accumulation_steps: 4
+  epochs: 15
+  learning_rate: 0.0001
+  condition_dropout: 0.25
+  num_workers: 0
+output: checkpoints/conditional_best.pt
+scaler_output: artifacts/property_scaler.json

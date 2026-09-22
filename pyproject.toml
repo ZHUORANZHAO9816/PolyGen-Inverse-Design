@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polygen-inverse-design"
+version = "0.1.0"
+description = "Lightweight property-conditioned inverse polymer design on Apple Silicon"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "torch>=2.5,<3",
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<4",
+  "scikit-learn>=1.5,<2",
+  "matplotlib>=3.9,<4",
+  "PyYAML>=6,<7",
+  "tqdm>=4.66,<5",
+  "rdkit>=2024.9",
+  "xgboost>=2.1,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,6 @@
+{
+  "synthetic": true,
+  "seed": 42,
+  "rows": 800,
+  "warning": "Descriptor-derived toy labels, not experimental or simulation properties."
+}

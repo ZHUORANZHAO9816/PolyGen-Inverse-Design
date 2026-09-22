@@ -1,0 +1,25 @@
+{
+  "initial_loss": 0.8308366182643889,
+  "final_loss": 0.4874890029273553,
+  "initial_valid_loss": 0.82822835518667,
+  "final_valid_loss": 0.5209352059569455,
+  "best_valid_loss": 0.5209352059569455,
+  "device": "mps",
+  "cpu_reason": null,
+  "seed": 2026,
+  "parameters": 1826944,
+  "max_length": 22,
+  "train_rows": 596,
+  "valid_rows": 76,
+  "train_dropped": {
+    "too_long": 20,
+    "unknown_tokens": 0
+  },
+  "valid_dropped": {
+    "too_long": 1,
+    "unknown_tokens": 0
+  },
+  "elapsed_seconds": 15.234253666974837,
+  "checkpoint": "results/experiments/multiview_comparison/OOD/seed_2026/text/conditional_best.pt",
+  "passed": true
+}

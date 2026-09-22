@@ -1,0 +1,6 @@
+seed: 42
+checkpoint: checkpoints/lm_best.pt
+train: data/toy/train.csv
+valid: data/toy/valid.csv
+epochs: 10
+output: results/experiments/multiview

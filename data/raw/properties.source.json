@@ -1,0 +1,9 @@
+{
+  "url": "https://raw.githubusercontent.com/ShivanshHingve2804/Polymer-property-prediction-model/main/train.csv",
+  "mirror": true,
+  "official_download_error": "HTTP Error 401: Unauthorized",
+  "official_description": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/data",
+  "license_as_listed_by_kaggle": "MIT",
+  "sha256": "1f79c85c785698e8c3499d99721adfe3be9660a487f137a923dd34eb7ef845e1",
+  "provenance_limit": "Public mirror bytes are not independently authenticated against the official download"
+}

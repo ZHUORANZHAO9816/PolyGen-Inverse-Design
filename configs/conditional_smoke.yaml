@@ -1,0 +1,17 @@
+seed: 42
+device: auto
+max_samples: 300
+data:
+  train: data/toy/train.csv
+  valid: data/toy/valid.csv
+  test: data/toy/test.csv
+pretrained: checkpoints/lm_smoke.pt
+training:
+  batch_size: 8
+  gradient_accumulation_steps: 2
+  epochs: 2
+  learning_rate: 0.0003
+  condition_dropout: 0.25
+  num_workers: 0
+output: checkpoints/conditional_smoke.pt
+scaler_output: artifacts/property_scaler_smoke.json

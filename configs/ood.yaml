@@ -1,0 +1,11 @@
+input: data/toy/toy_polymers.csv
+split_dir: data/processed/ood
+property_a: Tg
+property_b: Density
+holdout: high-low
+split_seed: 42
+seeds: [42, 123, 2026]
+num_samples: 100
+lm_config: configs/lm_m2.yaml
+conditional_config: configs/conditional_m2.yaml
+output: results/experiments/ood

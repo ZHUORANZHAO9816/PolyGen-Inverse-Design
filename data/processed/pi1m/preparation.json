@@ -1,0 +1,13 @@
+{
+  "source_rows": 995281,
+  "sampled": 10000,
+  "seed": 42,
+  "rejected": 71,
+  "excluded_holdout": 3,
+  "duplicate": 0,
+  "excluded_files": [
+    "data/processed/real/properties.csv"
+  ],
+  "source_sha256": "d35fe07f9b6bcd7778890057cba5604feb38280517e7552ec657eea7d2638ba6",
+  "sampling": "Seeded random permutation; retain first N unique valid non-holdout structures"
+}

@@ -1,0 +1,33 @@
+{
+  "pair": [
+    "Tg",
+    "FFV"
+  ],
+  "targets": [
+    {
+      "Tg": 98.2907546952404,
+      "FFV": 0.15035406781903846
+    },
+    {
+      "Tg": 103.12672447530096,
+      "FFV": 0.157119087084851
+    },
+    {
+      "Tg": 113.71896698798514,
+      "FFV": 0.16412677527353536
+    }
+  ],
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "samples_per_target": 100,
+  "data": {
+    "train": "data/toy/train.csv",
+    "valid": "data/toy/valid.csv",
+    "test": "data/toy/test.csv"
+  },
+  "selection": "Maximum joint train coverage among properties passing independent oracle gate",
+  "fairness": "Same split, target grid, sample budget, temperature; single and multi models trained separately"
+}

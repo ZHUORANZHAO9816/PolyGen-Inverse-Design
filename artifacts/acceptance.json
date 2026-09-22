@@ -1,0 +1,18 @@
+{
+  "gates": {
+    "environment": "PASS",
+    "toy_data": "PASS",
+    "audit_tokenizer": "PASS",
+    "unconditional_conditional_training": "PASS",
+    "independent_predictors_generation_six_metrics": "PASS",
+    "four_baselines_three_seeds": "PASS",
+    "ood_zero_overlap_three_seeds": "PASS",
+    "pi1m_10k_pretraining_no_property_overlap": "PASS",
+    "multiview_prototype": "PASS",
+    "multiview_matched_control_id_ood_three_seeds": "PASS",
+    "result_report": "PASS"
+  },
+  "passed": true,
+  "scope": "MVP + public-data Stage A/10k + 3-seed baselines/OOD + V2 representation prototype",
+  "not_claimed": "Physical validation, improved OOD generalization, or converged large-scale research results"
+}

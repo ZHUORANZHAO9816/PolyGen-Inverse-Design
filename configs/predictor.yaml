@@ -1,0 +1,8 @@
+seed: 42
+data:
+  train: data/toy/train.csv
+  valid: data/toy/valid.csv
+  test: data/toy/test.csv
+n_estimators: 150
+output: checkpoints/property_predictors
+metrics: results/tables/property_prediction.csv

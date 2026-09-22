@@ -1,0 +1,8 @@
+seed: 42
+data:
+  train: data/processed/real/train.csv
+  valid: data/processed/real/valid.csv
+  test: data/processed/real/test.csv
+n_estimators: 150
+output: checkpoints/real_property_predictors
+metrics: results/tables/real_property_prediction.csv

@@ -1,0 +1,11 @@
+{
+  "initial_loss": 0.5775955259399926,
+  "final_loss": 0.5239735403716964,
+  "best_valid_loss": 0.5658800037283647,
+  "passed": true,
+  "train_rows": 596,
+  "valid_rows": 76,
+  "graph": "2D repeat-unit graph with dummy endpoints, not a periodic-chain physical simulation",
+  "objective": "autoregressive CE + 0.0 * symmetric graph/text InfoNCE",
+  "limitation": "Representation prototype. Improvement in conditional generation/OOD requires controlled downstream comparison."
+}

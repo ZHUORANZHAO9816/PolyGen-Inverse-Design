@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "source": "data/raw/properties.csv",
+  "source_sha256": "1f79c85c785698e8c3499d99721adfe3be9660a487f137a923dd34eb7ef845e1",
+  "split_strategy": "canonical SMILES groups 80/10/10",
+  "rows": {
+    "train": 6364,
+    "valid": 795,
+    "test": 796
+  },
+  "note": "Canonical graph identity is not a full periodic repeat-unit equivalence test."
+}

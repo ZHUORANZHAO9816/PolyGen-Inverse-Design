@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "device": "mps",
+  "data": {
+    "train": "data/toy/train.csv",
+    "valid": "data/toy/valid.csv",
+    "test": "data/toy/test.csv"
+  },
+  "pretrained": "results/experiments/multiview_comparison/ID/seed_42/text/alignment/lm_best.pt",
+  "training": {
+    "batch_size": 16,
+    "gradient_accumulation_steps": 4,
+    "epochs": 15,
+    "learning_rate": 0.0001,
+    "condition_dropout": 0.25,
+    "num_workers": 0
+  },
+  "output": "results/experiments/multiview_comparison/ID/seed_42/text/conditional_best.pt",
+  "scaler_output": "results/experiments/multiview_comparison/ID/seed_42/text/property_scaler.json",
+  "condition_properties": [
+    "Tg",
+    "Density"
+  ],
+  "experiment_dir": "results/experiments/multiview_comparison/ID/seed_42/text/conditional"
+}

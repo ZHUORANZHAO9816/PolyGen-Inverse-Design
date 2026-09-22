@@ -1,0 +1,18 @@
+{
+  "rows": 7955,
+  "unique_smiles": 7955,
+  "canonical_unique": 7955,
+  "duplicates": 0,
+  "invalid": 0,
+  "selected_pair": [
+    "Density",
+    "Rg"
+  ],
+  "joint_coverage": 610,
+  "character_length_percentiles": {
+    "50": 52.0,
+    "90": 104.0,
+    "95": 122.0,
+    "99": 158.0
+  }
+}

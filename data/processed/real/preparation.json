@@ -1,0 +1,16 @@
+{
+  "input_rows": 7973,
+  "invalid_or_unlabeled": 18,
+  "duplicate_rows_merged": 0,
+  "output_rows": 7955,
+  "aggregation": "Mean of available labels for identical canonical structures",
+  "synthetic": false,
+  "source_sha256": "1f79c85c785698e8c3499d99721adfe3be9660a487f137a923dd34eb7ef845e1",
+  "units": {
+    "Tg": "deg C",
+    "FFV": "dimensionless",
+    "Tc": "W/(m K)",
+    "Density": "g/cm^3",
+    "Rg": "angstrom"
+  }
+}

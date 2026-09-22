@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "source": "data/toy/toy_polymers.csv",
+  "source_sha256": "45f702f5cba46f1e61c4f8868fef4efe8f469bb51f27b0b4e91491e0f3826743",
+  "split_strategy": "canonical SMILES groups 80/10/10",
+  "rows": {
+    "train": 640,
+    "valid": 80,
+    "test": 80
+  },
+  "note": "Canonical graph identity is not a full periodic repeat-unit equivalence test."
+}

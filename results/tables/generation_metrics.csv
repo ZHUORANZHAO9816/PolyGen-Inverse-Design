@@ -1,0 +1,2 @@
+samples,valid_count,Validity,Uniqueness,Novelty,Property_MAE,Success_Rate,Diversity,MAE_Tg,tolerance_Tg,MAE_Density,tolerance_Density,Property_MAE_units,Success_Rate_valid
+100,89,0.89,0.6404494382022472,0.4157303370786517,0.48324213627720475,0.74,0.652701527033333,5.875876432653378,20.0,0.06726904509217407,0.1,mean absolute error normalized by each property tolerance,0.8314606741573034

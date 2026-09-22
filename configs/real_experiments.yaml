@@ -1,0 +1,8 @@
+lm_config: configs/real_lm.yaml
+conditional_config: configs/real_conditional.yaml
+oracle_dir: checkpoints/real_property_predictors
+seeds: [42, 123, 2026]
+num_samples: 100
+label_subset_only: true
+output: results/experiments/real_baselines
+table: results/tables/real_baseline_comparison.csv

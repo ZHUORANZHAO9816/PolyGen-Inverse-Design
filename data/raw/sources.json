@@ -1,0 +1,19 @@
+[
+  {
+    "file": "data/raw/PI1M.csv",
+    "url": "https://raw.githubusercontent.com/RUIMINMA1996/PI1M/master/PI1M.csv",
+    "sha256": "d35fe07f9b6bcd7778890057cba5604feb38280517e7552ec657eea7d2638ba6",
+    "source": "Author repository",
+    "usage_note": "PI1M README: academic purpose only"
+  },
+  {
+    "file": "data/raw/properties.csv",
+    "url": "https://raw.githubusercontent.com/ShivanshHingve2804/Polymer-property-prediction-model/main/train.csv",
+    "mirror": true,
+    "official_download_error": "HTTP Error 401: Unauthorized",
+    "official_description": "https://www.kaggle.com/competitions/neurips-open-polymer-prediction-2025/data",
+    "license_as_listed_by_kaggle": "MIT",
+    "sha256": "1f79c85c785698e8c3499d99721adfe3be9660a487f137a923dd34eb7ef845e1",
+    "provenance_limit": "Public mirror bytes are not independently authenticated against the official download"
+  }
+]

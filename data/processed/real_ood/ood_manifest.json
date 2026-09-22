@@ -1,0 +1,25 @@
+{
+  "property_a": "Density",
+  "property_b": "Rg",
+  "holdout": "high-low",
+  "boundaries": {
+    "Density": [
+      0.905325915,
+      1.0222365
+    ],
+    "Rg": [
+      13.240560096666668,
+      18.878200646666667
+    ]
+  },
+  "seed": 42,
+  "source": "data/processed/real_ood/relevant_properties.csv",
+  "source_sha256": "d3d7651d09b8c169fd3e6d8d13535a90a10d09feeafc8e1d098bd6dbe02b9372",
+  "threshold_policy": "Dataset quantiles define the split only; scalers are fit on train only.",
+  "counts": {
+    "train": 447,
+    "valid": 55,
+    "test": 57,
+    "test_ood": 58
+  }
+}
