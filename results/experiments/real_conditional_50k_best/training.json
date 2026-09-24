@@ -1,0 +1,25 @@
+{
+  "initial_loss": 1.0007327541838709,
+  "final_loss": 0.3943623224025156,
+  "initial_valid_loss": 0.9744731338555754,
+  "final_valid_loss": 0.4443245793796413,
+  "best_valid_loss": 0.4443245793796413,
+  "device": "mps",
+  "cpu_reason": null,
+  "seed": 42,
+  "parameters": 1866304,
+  "max_length": 121,
+  "train_rows": 6048,
+  "valid_rows": 745,
+  "train_dropped": {
+    "too_long": 316,
+    "unknown_tokens": 0
+  },
+  "valid_dropped": {
+    "too_long": 49,
+    "unknown_tokens": 1
+  },
+  "elapsed_seconds": 330.0026010409929,
+  "checkpoint": "checkpoints/real_conditional_50k_best.pt",
+  "passed": true
+}

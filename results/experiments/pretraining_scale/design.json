@@ -1,0 +1,20 @@
+{
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "samples_per_seed": 100,
+  "targets": {
+    "Tg": 150.0,
+    "Density": 1.1
+  },
+  "checkpoints": {
+    "PI1M 10k": "checkpoints/real_conditional_best.pt",
+    "PI1M 50k": "checkpoints/real_conditional_50k_best.pt"
+  },
+  "oracle_dir": "checkpoints/real_property_predictors",
+  "temperature": 0.85,
+  "top_k": 20,
+  "note": "Same labeled data, oracle, target and sampling settings; three sampling seeds. Training data sizes and pretraining splits differ."
+}
