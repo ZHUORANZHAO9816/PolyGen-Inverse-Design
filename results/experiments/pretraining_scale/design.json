@@ -9,12 +9,50 @@
     "Tg": 150.0,
     "Density": 1.1
   },
-  "checkpoints": {
-    "PI1M 10k": "checkpoints/real_conditional_best.pt",
-    "PI1M 50k": "checkpoints/real_conditional_50k_best.pt"
-  },
+  "runs": [
+    {
+      "model": "10k-10ep",
+      "slug": "10k_10epoch",
+      "checkpoint": "checkpoints/real_conditional_best.pt",
+      "prior_checkpoint": "checkpoints/pi1m_best.pt",
+      "prior_config": "configs/pi1m.yaml",
+      "selected_prior_epoch": 10,
+      "selected_prior_steps": 1200,
+      "training_compute_steps": 1200
+    },
+    {
+      "model": "10k-50ep-best",
+      "slug": "10k_50epoch_best",
+      "checkpoint": "checkpoints/real_conditional_10k_50epoch_bestprior.pt",
+      "prior_checkpoint": "checkpoints/pi1m_10k_50epoch_best.pt",
+      "prior_config": "configs/pi1m_10k_50epoch.yaml",
+      "selected_prior_epoch": 21,
+      "selected_prior_steps": 2520,
+      "training_compute_steps": 6000
+    },
+    {
+      "model": "10k-50ep-last",
+      "slug": "10k_50epoch_last",
+      "checkpoint": "checkpoints/real_conditional_10k_50epoch_best.pt",
+      "prior_checkpoint": "checkpoints/pi1m_10k_50epoch_best_last.pt",
+      "prior_config": "configs/pi1m_10k_50epoch.yaml",
+      "selected_prior_epoch": 50,
+      "selected_prior_steps": 6000,
+      "training_compute_steps": 6000
+    },
+    {
+      "model": "50k-10ep",
+      "slug": "50k_10epoch",
+      "checkpoint": "checkpoints/real_conditional_50k_best.pt",
+      "prior_checkpoint": "checkpoints/pi1m_50k_best.pt",
+      "prior_config": "configs/pi1m_50k.yaml",
+      "selected_prior_epoch": 10,
+      "selected_prior_steps": 5950,
+      "training_compute_steps": 5950
+    }
+  ],
   "oracle_dir": "checkpoints/real_property_predictors",
   "temperature": 0.85,
   "top_k": 20,
-  "note": "Same labeled data, oracle, target and sampling settings; three sampling seeds. Training data sizes and pretraining splits differ."
+  "note": "Same labeled data, oracle, target and sampling settings; three sampling seeds. Selected checkpoint epochs and optimizer-step counts are derived from saved artifacts. The 10k/50-epoch last checkpoint and 50k/10-epoch final checkpoint have nearly equal optimizer steps. Vocabulary, context lengths and unsupervised splits still differ; training seed is fixed at 42. Equal steps do not imply equal tokens, FLOPs or wall time."
 }

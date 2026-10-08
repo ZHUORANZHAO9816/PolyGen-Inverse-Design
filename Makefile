@@ -64,12 +64,18 @@ real-data:
 	$(PYTHON) scripts/prepare_pi1m.py --samples 10000 --exclude data/processed/real/properties.csv
 pi1m:
 	$(PYTHON) scripts/train_lm.py --config configs/pi1m.yaml
-.PHONY: pi1m-50k real-conditional-50k compare-pretraining-scales
+.PHONY: pi1m-50k real-conditional-50k pi1m-10k-steps real-conditional-10k-steps real-conditional-10k-bestprior compare-pretraining-scales
 pi1m-50k:
 	$(PYTHON) scripts/prepare_pi1m.py --samples 50000 --output data/processed/pi1m_50k --exclude data/processed/real/properties.csv
 	$(PYTHON) scripts/train_lm.py --config configs/pi1m_50k.yaml
 real-conditional-50k:
 	$(PYTHON) scripts/train_conditional.py --config configs/real_conditional_50k.yaml
+pi1m-10k-steps:
+	$(PYTHON) scripts/train_lm.py --config configs/pi1m_10k_50epoch.yaml
+real-conditional-10k-steps:
+	$(PYTHON) scripts/train_conditional.py --config configs/real_conditional_10k_50epoch.yaml
+real-conditional-10k-bestprior:
+	$(PYTHON) scripts/train_conditional.py --config configs/real_conditional_10k_50epoch_bestprior.yaml
 compare-pretraining-scales:
 	$(PYTHON) scripts/compare_pretraining_scales.py
 real-predictor:
