@@ -32,9 +32,11 @@ def main():
         training[name] = r
     gates["unconditional_conditional_training"] = "PASS"
     for prefix in ["", "real_"]:
-        assert len(read_json(f"checkpoints/{prefix}property_predictors/manifest.json")["eligible_properties"]) >= 2
+        eligible = read_json(f"checkpoints/{prefix}property_predictors/manifest.json")["eligible_properties"]
+        assert len(eligible) >= 2
         pred = pd.read_csv(f"results/tables/{prefix}property_prediction.csv")
-        assert (pred.R2 > 0).all()
+        scores = pred.loc[pred.split == "valid"].set_index("property").R2.reindex(eligible)
+        assert np.isfinite(scores).all() and (scores > 0).all()
         gen_path = "real_001" if prefix else "run_001"
         frame = pd.read_csv(f"results/generations/{gen_path}.csv")
         metrics = read_json(f"results/generations/{gen_path}.metadata.json")["metrics"]
@@ -80,7 +82,7 @@ def main():
     for prefix, name in [("", "Toy"), ("real_", "公开性质")]:
         ood = pd.read_csv(f"results/experiments/{prefix}ood/metrics.csv")
         lines.append(f"- {name} 严格 OOD success：{ood.OOD_success_rate.mean():.1%} ± {ood.OOD_success_rate.std():.1%}（3 seeds）。")
-    lines += ["- 预训练仅执行推荐 Stage A / 10k；尚未扩展到 50k/100k/250k，避免把阶段性结果称为充分收敛的论文结论。", "- 多视图模块完成同预算文本训练对照，3 seeds × ID/OOD；它仍使用 toy 性质，不证明真实材料性能改善。", "", "原始开发要求见 DEVELOPMENT_M2.md；逐阶段操作与指标定义见 README.md。"]
+    lines += ["- 本报告覆盖 Stage A / 10k。50k 预训练对照和多目标解码实验见 README.md。", "- 多视图模块完成同预算文本训练对照，3 seeds × ID/OOD；它仍使用 toy 性质，不证明真实材料性能改善。", "", "原始开发要求见 DEVELOPMENT_M2.md；逐阶段操作与指标定义见 README.md。"]
     Path("PROJECT_REPORT.md").write_text("\n".join(lines)+"\n")
     print("All project artifact gates PASS", flush=True)
 

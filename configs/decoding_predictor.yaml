@@ -1,0 +1,8 @@
+seed: 42
+data:
+  train: data/processed/real/train.csv
+  valid: data/processed/real/valid.csv
+  test: data/processed/real/test.csv
+n_estimators: 150
+output: checkpoints/validation_only
+metrics: results/experiments/decoding/oracle_metrics.csv

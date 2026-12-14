@@ -1,0 +1,10 @@
+target,mode,draws,valid,truncated,distinct_valid,joint_hits,novel_distinct_hits
+low,raw,300,274,0,254,102,77
+low,constrained,300,272,16,257,85,63
+low,repair,300,277,0,257,102,77
+middle,raw,300,242,1,230,16,9
+middle,constrained,300,250,32,236,20,13
+middle,repair,300,247,1,235,17,10
+high,raw,300,204,0,193,40,23
+high,constrained,300,207,59,197,39,20
+high,repair,300,211,0,200,40,23

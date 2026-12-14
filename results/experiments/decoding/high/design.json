@@ -1,0 +1,29 @@
+{
+  "oracle_gate": "Validation R2 > 0 only. Test scores are descriptive.",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "n": 100,
+  "targets": {
+    "Tg": 150.0,
+    "Density": 1.1
+  },
+  "temperature": 0.85,
+  "top_k": 20,
+  "tolerances": {
+    "Tg": 20.0,
+    "Density": 0.1
+  },
+  "device": "cpu",
+  "checkpoint_sha256": "2e5fe5f892e1b7e8568a3756beca6dbe40c5d9c0434a5788c152ce97353f7e3d",
+  "torch": "2.14.0",
+  "rdkit": "2026.03.6",
+  "oracle_manifest": "5b0c4bce707a9538f4e90cdf2ef06c6200aebef79fb7fd6ae28bfff79b44cd1f",
+  "oracle_sha256": {
+    "Tg": "9ff87f0361e1728a6345b70d55b9136d4a288ee06c7aa4042efd7ab107d5b558",
+    "Density": "899956f143bb393b92acc2efb4b852d01c8ca7b8c531203359247cf33fb2d1c0"
+  },
+  "training_seed": 42
+}

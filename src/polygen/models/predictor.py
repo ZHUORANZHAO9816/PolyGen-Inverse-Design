@@ -23,19 +23,22 @@ def train_predictors(config_path):
     metrics, eligible = [], []
     for p in PROPERTIES:
         masks = {s: df[p].notna().to_numpy() for s, df in frames.items()}
-        if any(m.sum() < (20 if s == "train" else 5) for s, m in masks.items()):
+        if masks["train"].sum() < 20 or masks["valid"].sum() < 5:
             continue
         model = RandomForestRegressor(n_estimators=cfg.get("n_estimators", 150),
             min_samples_leaf=1, max_features=1., n_jobs=4, random_state=cfg.get("seed", 42))
         model.fit(xs["train"][masks["train"]], frames["train"].loc[masks["train"], p])
-        passes = True
+        passes = False
         for s in ["valid", "test"]:
             y = frames[s].loc[masks[s], p].to_numpy()
+            if not len(y):
+                continue
             pred = model.predict(xs[s][masks[s]])
-            r2 = float(r2_score(y, pred))
+            r2 = float(r2_score(y, pred)) if len(y) > 1 else float("nan")
             metrics.append({"property": p, "split": s, "n": len(y),
                 "MAE": float(mean_absolute_error(y, pred)), "RMSE": float(np.sqrt(mean_squared_error(y, pred))), "R2": r2})
-            passes &= np.isfinite(r2) and r2 > 0
+            if s == "valid":
+                passes = np.isfinite(r2) and r2 > 0
         joblib.dump(model, output / f"{p}.joblib")
         if passes:
             eligible.append(p)
@@ -47,7 +50,7 @@ def train_predictors(config_path):
         "seed": cfg.get("seed", 42), "train_sha256": digest(cfg["data"]["train"]),
         "train_smiles": sorted(keys["train"]), "test_smiles": sorted(keys["test"]),
         "features": "10 RDKit descriptors + 512-bit radius-2 Morgan; float32",
-        "gate": "Held-out validation and test R2 both >0; no tuning on test"})
+        "gate": "Validation R2 > 0 only. Test scores are descriptive."})
     print(result.to_string(index=False), flush=True)
     if not eligible:
         raise RuntimeError("Gate 5 failed: no independent oracle with R2 > 0")

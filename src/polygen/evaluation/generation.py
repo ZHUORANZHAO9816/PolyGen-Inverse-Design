@@ -7,6 +7,7 @@ from rdkit import DataStructs
 
 from polygen.common import PROPERTIES, TOLERANCES, seed_all, write_json, read_json
 from polygen.chemistry.features import canonical, fingerprint
+from polygen.evaluation.constraints import RepeatUnitRules
 from polygen.data.processing import PropertyScaler
 from polygen.models.predictor import PropertyOracle
 from polygen.training.engine import load_model
@@ -26,7 +27,7 @@ def parse_targets(specifications):
     return targets
 
 
-def sample(checkpoint, n=100, targets=None, temperature=.85, top_k=20, seed=42, device="auto"):
+def sample(checkpoint, n=100, targets=None, temperature=.85, top_k=20, seed=42, device="auto", constrained=False):
     if n < 1 or temperature <= 0 or top_k < 0:
         raise ValueError("n/temperature must be positive and top_k nonnegative")
     seed_all(seed)
@@ -48,15 +49,20 @@ def sample(checkpoint, n=100, targets=None, temperature=.85, top_k=20, seed=42, 
             values = torch.tensor(np.tile(z, (size, 1)), device=actual)
             masks = torch.tensor(np.tile(mask, (size, 1)), device=actual)
             finished = torch.zeros(size, dtype=torch.bool, device=actual)
+            rules = RepeatUnitRules(tok, size, actual) if constrained else None
             for _ in range(model.max_length-1):
                 logits = model(tokens, values, masks)[:, -1] / temperature
                 logits[:, [tok.pad_id, tok.bos_id, tok.unk_id]] = -float("inf")
+                if rules is not None:
+                    rules.apply(logits)
                 if top_k:
                     threshold = logits.topk(min(top_k, len(tok)), dim=-1).values[:, -1:]
                     logits = logits.masked_fill(logits < threshold, -float("inf"))
                 next_token = torch.multinomial(logits.softmax(-1), 1).squeeze(1)
                 next_token = torch.where(finished, tok.eos_id, next_token)
                 tokens = torch.cat([tokens, next_token[:, None]], dim=1)
+                if rules is not None:
+                    rules.advance(next_token)
                 finished |= next_token.eq(tok.eos_id)
                 if finished.all().item():
                     break
@@ -65,7 +71,7 @@ def sample(checkpoint, n=100, targets=None, temperature=.85, top_k=20, seed=42, 
     return pd.DataFrame({"smiles": generated, "ended_with_eos": ended}), ckpt
 
 
-def assess(frame, reference, oracle=None, targets=None, tolerances=None):
+def assess(frame, reference, oracle=None, targets=None, tolerances=None, *, canonical_reference=False):
     df = frame.copy()
     targets = targets or {}
     tolerances = {**TOLERANCES, **(tolerances or {})}
@@ -76,7 +82,8 @@ def assess(frame, reference, oracle=None, targets=None, tolerances=None):
         valid &= df.ended_with_eos.astype(str).str.lower().isin(["true", "1"])
     df["valid"] = valid
     df["unique"] = valid & ~keys.where(valid).duplicated()
-    reference = {canonical(s) for s in reference}
+    if not canonical_reference:
+        reference = {canonical(s) for s in reference}
     df["novel"] = valid & ~keys.isin(reference)
     count, nv = len(df), int(valid.sum())
     metrics = {"samples": count, "valid_count": nv, "Validity": nv/max(count, 1),
@@ -122,8 +129,8 @@ def assess(frame, reference, oracle=None, targets=None, tolerances=None):
 
 def generate(checkpoint="checkpoints/conditional_best.pt", n=100, targets=None,
              output="results/generations/run_001.csv", oracle_dir="checkpoints/property_predictors",
-             seed=42, temperature=.85, top_k=20, device="auto"):
-    frame, ckpt = sample(checkpoint, n, targets, temperature, top_k, seed, device)
+             seed=42, temperature=.85, top_k=20, device="auto", constrained=False):
+    frame, ckpt = sample(checkpoint, n, targets, temperature, top_k, seed, device, constrained=constrained)
     oracle = PropertyOracle(oracle_dir) if Path(oracle_dir, "manifest.json").exists() else None
     evaluated, metrics = assess(frame, ckpt["train_smiles"], oracle, targets)
     output = Path(output)
@@ -132,9 +139,9 @@ def generate(checkpoint="checkpoints/conditional_best.pt", n=100, targets=None,
     write_json(output.with_suffix(".metadata.json"), {
         "checkpoint": str(checkpoint), "seed": seed, "targets": targets or {},
         "temperature": temperature, "top_k": top_k, "oracle_dir": str(oracle_dir),
-        "reference": ckpt["train_smiles"], "sampling": "raw; no validity filtering or retrieval replacement",
+        "reference": ckpt["train_smiles"], "sampling": "repeat-unit prefix constraints" if constrained else "raw; no validity filtering or retrieval replacement",
         "metrics": metrics})
-    print(f"Generated {len(evaluated)} raw candidates -> {output}; metrics={metrics}", flush=True)
+    print(f"Generated {len(evaluated)} candidates -> {output}; metrics={metrics}", flush=True)
     return evaluated, metrics
 
 

@@ -48,7 +48,7 @@
 - OOD 必须看严格区域命中，不能把较宽容差成功率当成外推成功。
 - Toy 严格 OOD success：0.0% ± 0.0%（3 seeds）。
 - 公开性质 严格 OOD success：0.7% ± 0.6%（3 seeds）。
-- 预训练仅执行推荐 Stage A / 10k；尚未扩展到 50k/100k/250k，避免把阶段性结果称为充分收敛的论文结论。
+- 本报告覆盖 Stage A / 10k。50k 预训练对照和多目标解码实验见 README.md。
 - 多视图模块完成同预算文本训练对照，3 seeds × ID/OOD；它仍使用 toy 性质，不证明真实材料性能改善。
 
 原始开发要求见 DEVELOPMENT_M2.md；逐阶段操作与指标定义见 README.md。

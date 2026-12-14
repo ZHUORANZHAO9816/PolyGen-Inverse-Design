@@ -45,3 +45,7 @@ results/**
 *.pt
 *.pth
 *.joblib
+
+# Auditable decoding benchmark: generated structures and scores, no training rows.
+!results/experiments/decoding/*/candidates.csv
+!results/experiments/decoding/cross_target.csv

@@ -130,3 +130,12 @@ full:
 verify:
 	$(PYTHON) -m pytest -q
 	$(PYTHON) scripts/check_project.py
+
+.PHONY: decoding decoding-report
+decoding:
+	$(PYTHON) scripts/train_predictor.py --config configs/decoding_predictor.yaml
+	$(PYTHON) scripts/compare_constraints.py --grid
+	$(MAKE) decoding-report
+
+decoding-report:
+	$(PYTHON) scripts/report_decoding.py
